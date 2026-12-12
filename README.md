@@ -50,9 +50,13 @@ npm run build で型検査後に dist を生成し、npm run preview で確認�
 node standalone.mjs でオフライン用の solar.html も生成できます。
 Chrome での確認には開発サーバーを起動して node test.mjs を実行します。Windows 以外では CHROME_PATH に実行ファイルを設定してください。撮影画像は実行時の作業フォルダに保存されます。
 
-GitHub Pages の公開元は GitHub Actions です。main へのプッシュまたは [Deploy Solar Observatory](../../actions/workflows/pages.yml) の手動実行で dist の内容を公開します。
+GitHub Pages の公開元は GitHub Actions です。PR ではビルドだけを確認し、main へのプッシュまたは main での [手動実行](https://github.com/hidexx/solar-observatory/actions/workflows/pages.yml) で dist を公開します。Dependabot の更新はビルド、描画、ライセンスを確認してから取り込みます。
+
+本番ビルド時に publish.mjs が Content Security Policy とインライン CSS のハッシュを生成します。単体版では埋め込まれた JS と CSS のハッシュを再計算します。開発サーバーのホットリロードには本番ポリシーを適用しません。
 
 ## ライセンスとクレジット
+
+配信する Three.js と Vite の modulepreload 互換処理の [著作権表示と MIT ライセンス全文](https://hidexx.github.io/solar-observatory/THIRD_PARTY_NOTICES.txt) は、インストールしたパッケージからビルド時に生成します。単体 HTML にも同梱しています。
 
 [Three.js](https://threejs.org/) は MIT ライセンスで提供されています。[著作権表示とライセンス全文](public/three-LICENSE.txt) を公開サイトにも同梱しています。NASA の観測資料は表現の参考にしており、画像・動画・ロゴは配布物に含まれません。本プロジェクトは NASA の公式製品ではありません。独自コードには別途オープンソースライセンスを設定していません。
 
